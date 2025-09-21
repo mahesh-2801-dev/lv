@@ -1,0 +1,432 @@
+/* =======================
+   Global Container
+======================= */
+.skills-container {
+  background: #f9fafb;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  color: #374151;
+}
+
+.step-container {
+  background: #fff;
+  border-radius: 1rem;
+  padding: 2rem;
+  margin: 2rem auto;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+  transition: transform 0.2s ease;
+  max-width: 1100px;
+}
+
+.step-container:hover {
+  transform: translateY(-2px);
+}
+
+.step-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.step-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.step-subtitle {
+  font-size: 1rem;
+  color: #6b7280;
+  margin-top: 0.5rem;
+}
+
+/* =======================
+   Cards & Lists
+======================= */
+.level-card,
+.prerequisite-card,
+.premium-card,
+.question-card,
+.overall-score-card,
+.skill-analysis-card,
+.recommendations-card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  transition: all 0.3s ease;
+}
+
+.level-card:hover,
+.prerequisite-card:hover {
+  border-color: #3b82f6;
+  box-shadow: 0 4px 10px rgba(59,130,246,0.1);
+  transform: translateY(-3px);
+}
+
+.level-card.selected,
+.prerequisite-card.selected {
+  border: 2px solid #2563eb;
+  background: #eff6ff;
+}
+
+.level-card-title,
+.prerequisite-card-title {
+  font-weight: 600;
+  color: #111827;
+}
+
+.level-card-description,
+.prerequisite-card-description {
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.level-card-meta {
+  font-size: 0.85rem;
+  color: #4b5563;
+  margin-top: 0.25rem;
+}
+
+.premium-card {
+  border: 1px solid #bfdbfe;
+  background: #f0f9ff;
+  border-radius: 1rem;
+}
+
+.premium-card.elevated {
+  background: linear-gradient(135deg, #eff6ff, #ecfdf5);
+  border: 1px solid #dbeafe;
+}
+
+/* =======================
+   Buttons
+======================= */
+.btn-base {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  transition: all 0.25s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: #2563eb;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #1d4ed8;
+}
+
+.btn-secondary {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.btn-secondary:hover {
+  background: #d1d5db;
+}
+
+.btn-success {
+  background: #16a34a;
+  color: #fff;
+}
+
+.btn-success:hover {
+  background: #15803d;
+}
+
+.btn-save {
+  background: #2563eb;
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 0.4rem;
+  font-weight: 500;
+  transition: background 0.3s;
+}
+
+.btn-save:hover {
+  background: #1e40af;
+}
+
+.btn-clear {
+  background: #f87171;
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 0.4rem;
+  font-weight: 500;
+}
+
+.btn-clear:hover {
+  background: #dc2626;
+}
+
+/* =======================
+   Progress Steps
+======================= */
+.progress-step {
+  margin-bottom: 2rem;
+}
+
+.progress-step-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.progress-step-circle {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.progress-step-circle.completed {
+  background: #2563eb;
+  color: #fff;
+}
+
+.progress-step-circle.inactive {
+  background: #f3f4f6;
+  color: #9ca3af;
+}
+
+.progress-connector {
+  flex: 1;
+  height: 3px;
+  background: #e5e7eb;
+}
+
+.progress-connector.active {
+  background: #2563eb;
+}
+
+.progress-step-label {
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+  color: #374151;
+}
+
+/* =======================
+   Questions
+======================= */
+.question-container {
+  background: #fff;
+  border-radius: 1rem;
+  padding: 2rem;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.question-progress-bar {
+  height: 0.5rem;
+  background: #e5e7eb;
+  border-radius: 9999px;
+  overflow: hidden;
+  margin-top: 0.5rem;
+}
+
+.question-progress-fill {
+  height: 100%;
+  background: #2563eb;
+  border-radius: inherit;
+  transition: width 0.4s ease;
+}
+
+.answer-option {
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+  background: #fff;
+  text-align: left;
+  transition: all 0.25s;
+}
+
+.answer-option:hover {
+  border-color: #3b82f6;
+  background: #f9fafb;
+}
+
+.answer-option.selected {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.answer-content {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.answer-letter {
+  background: #2563eb;
+  color: #fff;
+  font-weight: 600;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.answer-explanation {
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+  background: #f0fdf4;
+  border-left: 4px solid #16a34a;
+  border-radius: 0.5rem;
+  color: #166534;
+  font-size: 0.9rem;
+  display: none;
+}
+
+.answer-explanation.show {
+  display: block;
+}
+
+/* =======================
+   Results
+======================= */
+.results-container {
+  background: #fff;
+  border-radius: 1rem;
+  padding: 2rem;
+  border: 1px solid #e5e7eb;
+}
+
+.overall-score-card {
+  background: linear-gradient(135deg, #eef2ff, #fdf2f8);
+  border-radius: 1rem;
+  padding: 2rem;
+  margin: 2rem 0;
+  text-align: center;
+}
+
+.overall-score-display {
+  font-size: 4rem;
+  font-weight: 800;
+  color: #4f46e5;
+}
+
+.score-stats {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 1.5rem;
+}
+
+.score-stat {
+  text-align: center;
+}
+
+.score-stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.skill-analysis-grid {
+  margin-top: 2rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.skill-analysis-card {
+  padding: 1.5rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 1rem;
+  background: #fff;
+  transition: all 0.3s;
+}
+
+.skill-analysis-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.skill-score-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #2563eb;
+}
+
+.skill-level-badge {
+  margin-top: 0.25rem;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.8rem;
+  border-radius: 9999px;
+  font-weight: 600;
+}
+
+.skill-level-badge.beginner { background: #fef3c7; color: #b45309; }
+.skill-level-badge.intermediate { background: #dbeafe; color: #1e40af; }
+.skill-level-badge.advanced { background: #dcfce7; color: #166534; }
+
+.recommendations-card {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 1rem;
+}
+
+.recommendation-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.recommendation-icon {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  margin-top: 0.25rem;
+}
+
+.recommendation-icon.critical { background: #fca5a5; }
+.recommendation-icon.important { background: #fcd34d; }
+.recommendation-icon.success { background: #86efac; }
+.recommendation-icon.info { background: #93c5fd; }
+
+/* =======================
+   Animations
+======================= */
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.micro-bounce {
+  transition: transform 0.2s ease;
+}
+
+.micro-bounce:hover {
+  transform: scale(1.05);
+}
+
+.loading-spinner {
+  border: 2px solid #e5e7eb;
+  border-top: 2px solid #2563eb;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
