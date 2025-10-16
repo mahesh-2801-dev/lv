@@ -1,196 +1,3 @@
-// // frontend/src/components/AssessmentForm.js
-// import React, { useState } from 'react';
-
-// function AssessmentForm({ questions, onSubmit }) {
-//   const [answers, setAnswers] = useState(Array(questions.length).fill(-1)); // -1 for unselected
-
-//   const handleChange = (qIndex, optionIndex) => {
-//     const newAnswers = [...answers];
-//     newAnswers[qIndex] = optionIndex;
-//     setAnswers(newAnswers);
-//   };
-
-//   const handleSubmit = (e) => {
-//     e.preventDefault();
-//     if (answers.includes(-1)) return alert('Please answer all questions');
-//     onSubmit(answers);
-//   };
-
-//   return (
-//     <form onSubmit={handleSubmit}>
-//       {questions.map((q, qIndex) => (
-//         <div key={q.id}>
-//           <p>{q.text}</p>
-//           {q.options.map((option, oIndex) => (
-//             <label key={oIndex}>
-//               <input 
-//                 type="radio" 
-//                 name={`question-${q.id}`} 
-//                 checked={answers[qIndex] === oIndex}
-//                 onChange={() => handleChange(qIndex, oIndex)}
-//               />
-//               {option}
-//             </label>
-//           ))}
-//         </div>
-//       ))}
-//       <button type="submit">Submit Answers</button>
-//     </form>
-//   );
-// }
-
-// export default AssessmentForm;
-
-
-
-
-// import React, { useState } from 'react';
-
-// function AssessmentForm({ questions, onSubmit, isLoading }) {
-//   const [answers, setAnswers] = useState(Array(questions.length).fill(null));
-//   const [currentQuestion, setCurrentQuestion] = useState(0);
-
-//   const handleAnswerSelect = (questionIndex, optionIndex) => {
-//     const newAnswers = [...answers];
-//     newAnswers[questionIndex] = optionIndex;
-//     setAnswers(newAnswers);
-//   };
-
-//   const handleSubmit = (e) => {
-//     e.preventDefault();
-//     if (answers.includes(null)) {
-//       alert('Please answer all questions before submitting.');
-//       return;
-//     }
-//     onSubmit(answers);
-//   };
-
-//   const goToNext = () => {
-//     if (currentQuestion < questions.length - 1) {
-//       setCurrentQuestion(currentQuestion + 1);
-//     }
-//   };
-
-//   const goToPrevious = () => {
-//     if (currentQuestion > 0) {
-//       setCurrentQuestion(currentQuestion - 1);
-//     }
-//   };
-
-//   if (questions.length === 0) {
-//     return (
-//       <div className="text-center py-8">
-//         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-//         <p className="text-gray-600">Loading questions...</p>
-//       </div>
-//     );
-//   }
-
-//   const currentQ = questions[currentQuestion];
-
-//   return (
-//     <div className="space-y-6">
-//       <div className="text-center">
-//         <h2 className="text-2xl font-semibold text-gray-700 mb-2">
-//           Knowledge Assessment
-//         </h2>
-//         <p className="text-gray-600">
-//           Question {currentQuestion + 1} of {questions.length}
-//         </p>
-//         <div className="w-full bg-gray-200 rounded-full h-2 mt-2">
-//           <div 
-//             className="bg-blue-600 h-2 rounded-full transition-all duration-300"
-//             style={{ width: `${((currentQuestion + 1) / questions.length) * 100}%` }}
-//           ></div>
-//         </div>
-//       </div>
-
-//       <form onSubmit={handleSubmit} className="space-y-6">
-//         <div className="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
-//           <h3 className="text-lg font-medium text-gray-800 mb-4">
-//             {currentQ.text}
-//           </h3>
-          
-//           <div className="space-y-3">
-//             {currentQ.options.map((option, optionIndex) => (
-//               <label 
-//                 key={optionIndex}
-//                 className={`flex items-center p-4 border rounded-lg cursor-pointer transition-colors ${
-//                   answers[currentQuestion] === optionIndex
-//                     ? 'border-blue-500 bg-blue-50'
-//                     : 'border-gray-300 hover:border-gray-400'
-//                 }`}
-//               >
-//                 <input 
-//                   type="radio" 
-//                   name={`question-${currentQ.id}`}
-//                   checked={answers[currentQuestion] === optionIndex}
-//                   onChange={() => handleAnswerSelect(currentQuestion, optionIndex)}
-//                   className="mr-3 text-blue-600 focus:ring-blue-500"
-//                 />
-//                 <span className="text-gray-700">{option}</span>
-//               </label>
-//             ))}
-//           </div>
-//         </div>
-
-//         <div className="flex justify-between items-center">
-//           <button
-//             type="button"
-//             onClick={goToPrevious}
-//             disabled={currentQuestion === 0}
-//             className="px-4 py-2 text-gray-600 disabled:text-gray-400 disabled:cursor-not-allowed"
-//           >
-//             ← Previous
-//           </button>
-
-//           {currentQuestion < questions.length - 1 ? (
-//             <button
-//               type="button"
-//               onClick={goToNext}
-//               disabled={answers[currentQuestion] === null}
-//               className="px-6 py-2 bg-blue-600 text-white rounded-lg disabled:bg-gray-400 disabled:cursor-not-allowed"
-//             >
-//               Next →
-//             </button>
-//           ) : (
-//             <button
-//               type="submit"
-//               disabled={answers.includes(null) || isLoading}
-//               className="px-6 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg disabled:bg-gray-400 disabled:cursor-not-allowed"
-//             >
-//               {isLoading ? "Submitting..." : "Submit Assessment"}
-//             </button>
-//           )}
-//         </div>
-//       </form>
-
-//       <div className="grid grid-cols-5 gap-2">
-//         {questions.map((_, index) => (
-//           <button
-//             key={index}
-//             onClick={() => setCurrentQuestion(index)}
-//             className={`p-2 rounded text-sm ${
-//               index === currentQuestion
-//                 ? 'bg-blue-600 text-white'
-//                 : answers[index] !== null
-//                 ? 'bg-green-100 text-green-800'
-//                 : 'bg-gray-100 text-gray-600'
-//             }`}
-//           >
-//             {index + 1}
-//           </button>
-//         ))}
-//       </div>
-//     </div>
-//   );
-// }
-
-// export default AssessmentForm;
-
-
-
-
 import React, { useState, useEffect } from 'react';
 
 function AssessmentForm({ questions, onSubmit, isLoading }) {
@@ -240,21 +47,70 @@ function AssessmentForm({ questions, onSubmit, isLoading }) {
 
   const currentQ = questions[currentQuestion];
   const progressPercent = ((currentQuestion + 1) / questions.length) * 100;
+  const answeredCount = answers.filter(a => a !== null).length;
 
   return (
     <section className="card assessment-form" aria-labelledby="assessment">
       <header className="assessment-header">
         <h2 className="card-title">Knowledge Assessment</h2>
-        <p className="muted">Question {currentQuestion + 1} of {questions.length}</p>
-
-        <div className="progress">
-          <div className="progress-bar" style={{ width: `${progressPercent}%` }} aria-valuenow={progressPercent} />
+        
+        {/* Enhanced Progress Tracking */}
+        <div className="progress-stats">
+          <div className="progress-info">
+            <span className="progress-text">
+              Question {currentQuestion + 1} of {questions.length}
+            </span>
+            <span className="progress-answered">
+              Answered: {answeredCount}/{questions.length}
+            </span>
+          </div>
+          
+          <div className="progress">
+            <div 
+              className="progress-bar" 
+              style={{ width: `${progressPercent}%` }} 
+              aria-valuenow={progressPercent}
+              aria-valuemin="0"
+              aria-valuemax="100"
+            >
+              <span className="progress-text">{Math.round(progressPercent)}%</span>
+            </div>
+          </div>
         </div>
       </header>
 
       <form onSubmit={handleSubmit} className="form-vertical">
         <div className="card content-card">
-          <h3 className="question-title">{currentQ.text}</h3>
+          {/* Question Header with Difficulty Badge */}
+          <div className="question-header">
+            <h3 className="question-title">{currentQ.text}</h3>
+            {currentQ.difficulty && (
+              <div className={`difficulty-badge ${currentQ.difficulty}`}>
+                {currentQ.difficulty.toUpperCase()}
+              </div>
+            )}
+          </div>
+
+          {/* Additional Question Metadata */}
+          {(currentQ.skill_name || currentQ.topic_name) && (
+            <div className="question-meta">
+              {currentQ.skill_name && (
+                <span className="meta-tag skill-tag">
+                  Skill: {currentQ.skill_name}
+                </span>
+              )}
+              {currentQ.topic_name && (
+                <span className="meta-tag topic-tag">
+                  Topic: {currentQ.topic_name}
+                </span>
+              )}
+              {currentQ.category && (
+                <span className="meta-tag category-tag">
+                  {currentQ.category}
+                </span>
+              )}
+            </div>
+          )}
 
           <div className="options-list">
             {currentQ.options.map((option, optionIndex) => {
@@ -269,7 +125,11 @@ function AssessmentForm({ questions, onSubmit, isLoading }) {
                     name={`question-${currentQ.id}`}
                     checked={selected}
                     onChange={() => handleAnswerSelect(currentQuestion, optionIndex)}
+                    aria-describedby={`option-${optionIndex}-desc`}
                   />
+                  <span className="option-letter">
+                    {String.fromCharCode(65 + optionIndex)}
+                  </span>
                   <span className="option-text">{option}</span>
                 </label>
               );
@@ -283,9 +143,15 @@ function AssessmentForm({ questions, onSubmit, isLoading }) {
             onClick={goToPrevious}
             disabled={currentQuestion === 0}
             className={`btn btn-ghost ${currentQuestion === 0 ? 'disabled' : ''}`}
+            aria-label="Previous question"
           >
             ← Previous
           </button>
+
+          <div className="question-counter">
+            <span className="current-question">{currentQuestion + 1}</span>
+            <span className="total-questions">/{questions.length}</span>
+          </div>
 
           {currentQuestion < questions.length - 1 ? (
             <button
@@ -293,6 +159,7 @@ function AssessmentForm({ questions, onSubmit, isLoading }) {
               onClick={goToNext}
               disabled={answers[currentQuestion] === null}
               className={`btn btn-primary ${answers[currentQuestion] === null ? 'disabled' : ''}`}
+              aria-label="Next question"
             >
               Next →
             </button>
@@ -301,27 +168,83 @@ function AssessmentForm({ questions, onSubmit, isLoading }) {
               type="submit"
               disabled={answers.includes(null) || isLoading}
               className={`btn btn-success ${(answers.includes(null) || isLoading) ? 'disabled' : ''}`}
+              aria-label="Submit assessment"
             >
-              {isLoading ? 'Submitting...' : 'Submit Assessment'}
+              {isLoading ? (
+                <>
+                  <span className="spinner-small" aria-hidden="true" />
+                  Submitting...
+                </>
+              ) : (
+                `Submit Assessment (${answeredCount}/${questions.length})`
+              )}
             </button>
           )}
         </div>
       </form>
 
-      <div className="pager">
-        {questions.map((_, index) => {
-          const stateClass = index === currentQuestion ? 'page-current' : (answers[index] !== null ? 'page-answered' : 'page-empty');
-          return (
-            <button
-              key={index}
-              className={`pager-item ${stateClass}`}
-              onClick={() => setCurrentQuestion(index)}
-              aria-label={`Go to question ${index + 1}`}
-            >
-              {index + 1}
-            </button>
-          );
-        })}
+      {/* Enhanced Pager with Answer Status */}
+      <div className="pager-section">
+        <h4 className="pager-title">Question Navigator</h4>
+        <div className="pager">
+          {questions.map((question, index) => {
+            const isAnswered = answers[index] !== null;
+            const isCurrent = index === currentQuestion;
+            const hasDifficulty = question.difficulty;
+            
+            let stateClass = 'page-empty';
+            if (isCurrent) stateClass = 'page-current';
+            else if (isAnswered) stateClass = 'page-answered';
+            
+            return (
+              <button
+                key={index}
+                className={`pager-item ${stateClass} ${hasDifficulty ? `has-difficulty ${question.difficulty}` : ''}`}
+                onClick={() => setCurrentQuestion(index)}
+                aria-label={`Go to question ${index + 1}${isAnswered ? ' - answered' : ''}${hasDifficulty ? ` - ${question.difficulty} difficulty` : ''}`}
+              >
+                {index + 1}
+                {hasDifficulty && (
+                  <span className={`pager-difficulty-dot ${question.difficulty}`} />
+                )}
+              </button>
+            );
+          })}
+        </div>
+        
+        {/* Pager Legend */}
+        <div className="pager-legend">
+          <div className="legend-item">
+            <span className="legend-dot current"></span>
+            <span>Current</span>
+          </div>
+          <div className="legend-item">
+            <span className="legend-dot answered"></span>
+            <span>Answered</span>
+          </div>
+          <div className="legend-item">
+            <span className="legend-dot empty"></span>
+            <span>Unanswered</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Quick Stats */}
+      <div className="quick-stats">
+        <div className="stat-item">
+          <span className="stat-value">{answeredCount}</span>
+          <span className="stat-label">Answered</span>
+        </div>
+        <div className="stat-item">
+          <span className="stat-value">{questions.length - answeredCount}</span>
+          <span className="stat-label">Remaining</span>
+        </div>
+        <div className="stat-item">
+          <span className="stat-value">
+            {Math.round((answeredCount / questions.length) * 100)}%
+          </span>
+          <span className="stat-label">Complete</span>
+        </div>
       </div>
     </section>
   );
