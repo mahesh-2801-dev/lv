@@ -300,18 +300,33 @@ body {
 
 /* ----- Assessment styles ----- */
 .assessment-header { margin-bottom: 12px; text-align:center; }
+
+/* UPDATED: Dark Progress Bar */
 .progress {
   height: 10px;
-  background: linear-gradient(180deg, rgba(15,23,42,0.03), rgba(255,255,255,0.6));
+  background: rgba(15, 23, 42, 0.1); /* Light gray background */
   border-radius: 999px;
-  overflow:hidden;
-  margin-top:12px;
+  overflow: hidden;
+  margin-top: 12px;
 }
+
 .progress-bar {
-  height:100%;
-  width:0%;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #1e293b, #0f172a); /* Dark slate gradient */
   transition: width 350ms ease;
+  position: relative;
+}
+
+.progress-bar .progress-text {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 10px;
+  font-weight: 700;
+  color: #ffffff; /* White text for contrast */
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 }
 
 /* content card inside assessment */
@@ -377,7 +392,7 @@ body {
   align-items:center;
   padding:12px;
   border-radius:12px;
-  background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(250,250,255,0.9));
+  background: linear-gradient(180deg, rgba(191, 185, 185, 0.9), rgba(250,250,255,0.9));
   border:1px solid rgba(15,23,42,0.04);
 }
 .stat-icon { width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg, rgba(37,99,235,0.06), rgba(37,99,235,0.02)); font-size:20px; }
@@ -400,13 +415,20 @@ body {
 .score-warn { color: #d97706; }
 .score-low { color: #f97316; }
 
-/* progress bar inside stat */
-.progress { height: 14px; border-radius: 999px; overflow:hidden; background: rgba(15,23,42,0.03); }
-.progress-bar.score-high { background: linear-gradient(90deg,#34d399,#16a34a); }
-.progress-bar.score-good { background: linear-gradient(90deg,#60a5fa,#2563eb); }
-.progress-bar.score-warn { background: linear-gradient(90deg,#facc15,#f59e0b); }
-.progress-bar.score-low { background: linear-gradient(90deg,#fb923c,#f97316); }
-.progress .progress-text { padding:6px 10px; font-weight:700; font-size:12px; color:#fff; }
+/* UPDATED: Dark Progress Bars for Results */
+.progress { 
+  height: 14px; 
+  border-radius: 999px; 
+  overflow:hidden; 
+  background: rgba(15, 23, 42, 0.1); 
+}
+
+.progress-bar.score-high { background: linear-gradient(90deg, #065f46, #064e3b); }
+.progress-bar.score-good { background: linear-gradient(90deg, #1e40af, #1e3a8a); }
+.progress-bar.score-warn { background: linear-gradient(90deg, #92400e, #78350f); }
+.progress-bar.score-low { background: linear-gradient(90deg, #991b1b, #7f1d1d); }
+
+.progress .progress-text { padding:6px 10px; font-weight:700; font-size:12px; color:#ffffff; }
 
 /* levels list */
 .levels-list { display:flex; flex-direction:column; gap:10px; }
@@ -417,7 +439,7 @@ body {
   padding:10px;
   border-radius:10px;
   border:1px solid rgba(15,23,42,0.04);
-  background: #fff;
+  background: #ffffff;
 }
 .level-badge { width:42px;height:42px;border-radius:8px;background:#f3f4f6;display:flex;align-items:center;justify-content:center;font-weight:700; }
 .level-item.current { background: linear-gradient(90deg, rgba(37,99,235,0.06), rgba(37,99,235,0.02)); border-color: rgba(37,99,235,0.12); transform: translateY(-3px); box-shadow: 0 12px 28px rgba(37,99,235,0.06); }
@@ -465,10 +487,12 @@ body {
 
 .progress-text {
   font-weight: 500;
+  color: #334155; /* Dark gray for better readability */
 }
 
 .progress-answered {
-  color: #666;
+  color: #1e293b; /* Darker color for better contrast */
+  font-weight: 600;
 }
 
 /* Question Header */
@@ -792,4 +816,272 @@ body {
     flex-direction: column;
     gap: 0.5rem;
   }
+}
+
+
+
+
+
+/* UPDATED: Blue Progress Bar with White Text */
+.progress {
+  height: 10px;
+  background: rgba(15, 23, 42, 0.1); /* Light gray background */
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #2563eb, #3b82f6); /* Blue gradient */
+  transition: width 350ms ease;
+  position: relative;
+}
+
+.progress-bar .progress-text {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 10px;
+  font-weight: 700;
+  color: #ffffff; /* White text for contrast */
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* UPDATED: Progress Bar Colors for Results */
+.progress-bar.score-high {
+  background: linear-gradient(90deg, #16a34a, #22c55e); /* Green for high scores */
+}
+
+.progress-bar.score-good {
+  background: linear-gradient(90deg, #3b82f6, #2563eb); /* Blue for good scores */
+}
+
+.progress-bar.score-warn {
+  background: linear-gradient(90deg, #f59e0b, #eab308); /* Orange for medium/warn scores */
+}
+
+.progress-bar.score-low {
+  background: linear-gradient(90deg, #ef4444, #dc2626); /* Red for low scores */
+}
+
+/* UPDATED: Answered Questions Progress */
+.progress-answered {
+  color: #16a34a; /* Green for answered count */
+  font-weight: 600;
+}
+
+.progress-text {
+  font-weight: 500;
+  color: #334155; /* Dark gray for better readability */
+}
+
+/* Enhanced Progress Stats */
+.progress-stats {
+  margin-bottom: 1rem;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+/* UPDATED: Pager Colors */
+.pager-item.page-current {
+  background: linear-gradient(90deg, #2563eb, #3b82f6); /* Blue for current question */
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(37,99,235,0.12);
+}
+
+.pager-item.page-answered {
+  background: linear-gradient(90deg, #16a34a, #22c55e); /* Green for answered questions */
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(22,163,74,0.12);
+}
+
+.pager-item.page-empty {
+  background: #f3f4f6;
+  color: #6b7280;
+  border: 1px solid #d1d5db;
+}
+
+/* UPDATED: Legend Colors */
+.legend-dot.current {
+  background: #2563eb; /* Blue for current */
+}
+
+.legend-dot.answered {
+  background: #16a34a; /* Green for answered */
+}
+
+.legend-dot.empty {
+  background: #d1d5db; /* Gray for empty */
+}
+
+/* UPDATED: Quick Stats Colors */
+.stat-value {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #2563eb; /* Blue for stats */
+}
+
+/* UPDATED: Difficulty Badges with Color Coding */
+.difficulty-badge.easy {
+  background: #e8f5e8;
+  color: #16a34a; /* Green for easy */
+  border: 1px solid #c8e6c9;
+}
+
+.difficulty-badge.medium {
+  background: #fff3e0;
+  color: #f59e0b; /* Orange for medium */
+  border: 1px solid #ffcc80;
+}
+
+.difficulty-badge.hard {
+  background: #ffebee;
+  color: #ef4444; /* Red for hard */
+  border: 1px solid #ffcdd2;
+}
+
+/* UPDATED: Option Selection Colors */
+.option.selected {
+  border-color: #2563eb; /* Blue border for selected */
+  box-shadow: 0 12px 30px rgba(37,99,235,0.06);
+  background: linear-gradient(180deg, rgba(37,99,235,0.04), rgba(255,255,255,0.6));
+}
+
+.option:hover {
+  border-color: #2563eb; /* Blue border on hover */
+  background: #f8fdff;
+}
+
+.option-letter {
+  font-weight: 600;
+  margin-right: 0.75rem;
+  color: #2563eb; /* Blue for option letters */
+  min-width: 1.5rem;
+}
+
+/* UPDATED: Navigation Buttons */
+.btn-primary {
+  background: linear-gradient(180deg, #2563eb, #1d4ed8); /* Blue gradient */
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(37,99,235,0.12);
+}
+
+.btn-success {
+  background: linear-gradient(180deg, #16a34a, #15803d); /* Green gradient */
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(22,163,74,0.12);
+}
+
+/* UPDATED: Score Colors */
+.score-high { color: #16a34a; } /* Green for high scores */
+.score-good { color: #2563eb; } /* Blue for good scores */
+.score-warn { color: #f59e0b; } /* Orange for medium scores */
+.score-low { color: #ef4444; } /* Red for low scores */
+
+/* UPDATED: Meta Tags with Color Coding */
+.skill-tag {
+  background: #e3f2fd;
+  color: #2563eb; /* Blue for skills */
+}
+
+.topic-tag {
+  background: #f3e5f5;
+  color: #7b1fa2; /* Purple for topics */
+}
+
+.category-tag {
+  background: #e8f5e8;
+  color: #16a34a; /* Green for categories */
+}
+
+/* UPDATED: Question Counter */
+.current-question {
+  font-size: 1.2rem;
+  color: #2563eb; /* Blue for current question number */
+}
+
+.total-questions {
+  color: #6b7280; /* Gray for total questions */
+}
+
+/* UPDATED: Loading Spinner */
+.spinner-small {
+  width: 16px;
+  height: 16px;
+  border: 2px solid transparent;
+  border-top: 2px solid #2563eb; /* Blue spinner */
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-right: 0.5rem;
+}
+
+.spinner-lg {
+  width:48px;
+  height:48px;
+  border-width:4px;
+  border-top-color: #2563eb; /* Blue spinner */
+  border-color: rgba(37,99,235,0.1);
+}
+
+/* UPDATED: Difficulty Dots in Pager */
+.pager-item.has-difficulty.easy .pager-difficulty-dot {
+  background: #16a34a; /* Green for easy */
+}
+
+.pager-item.has-difficulty.medium .pager-difficulty-dot {
+  background: #f59e0b; /* Orange for medium */
+}
+
+.pager-item.has-difficulty.hard .pager-difficulty-dot {
+  background: #ef4444; /* Red for hard */
+}
+
+/* UPDATED: Step Indicator Colors */
+.step.active {
+  background: linear-gradient(90deg, rgba(37,99,235,0.08), rgba(37,99,235,0.04));
+  border-color: rgba(37,99,235,0.15);
+}
+
+.step.active .step-number{
+  background: #2563eb; /* Blue for active step */
+  color: #fff;
+  border-color: #2563eb;
+}
+
+/* UPDATED: Card Accents */
+.card-quiet {
+  background: linear-gradient(180deg, rgba(37,99,235,0.03), rgba(37,99,235,0.02));
+  border: 1px solid rgba(37,99,235,0.06);
+}
+
+/* UPDATED: Info Block */
+.info-block {
+  background: linear-gradient(180deg, rgba(37,99,235,0.02), rgba(255,255,255,0.6));
+  border: 1px solid rgba(37,99,235,0.03);
+}
+
+/* UPDATED: Chip Colors */
+.chip {
+  background: #fff;
+  border: 1px solid rgba(37,99,235,0.08);
+  color: #2563eb; /* Blue for chips */
+}
+
+.chip:hover {
+  background: rgba(37,99,235,0.04);
+}
+
+/* UPDATED: Hint Colors */
+.hint-success {
+  background: linear-gradient(90deg, rgba(22,163,74,0.06), rgba(22,163,74,0.03));
+  border: 1px solid rgba(22,163,74,0.08);
+  color: #166534; /* Dark green for success hints */
 }

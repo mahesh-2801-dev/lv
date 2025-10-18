@@ -1408,13 +1408,15 @@
 
 .filter-header {
   display: flex;
+  width:100px;
+  height : 20px;
   align-items: center;
   gap: var(--space-sm);
   margin-bottom: var(--space-md);
 }
 
 .filter-icon {
-  width: 20px;
+  width: 100px;
   height: 20px;
   color: var(--primary);
 }
@@ -1732,5 +1734,127 @@
   .results-container {
     box-shadow: none;
     border: 1px solid var(--gray-300);
+  }
+}
+
+
+/* Topics Level Section - FIXED Level Badges */
+.topics-level-section {
+  margin-bottom: var(--space-2xl);
+  padding: var(--space-lg);
+  background: var(--white);
+  border-radius: var(--border-radius);
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.topics-level-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-md);
+  border-bottom: 2px solid var(--gray-200);
+}
+
+/* FIXED: Level badge styling - removed uppercase and fixed width */
+.level-badge {
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: var(--font-size-base);
+  /* REMOVED: text-transform: uppercase; */
+  /* REMOVED: letter-spacing: 0.5px; */
+  white-space: nowrap; /* Prevent text wrapping */
+  min-width: auto; /* Allow natural width */
+}
+
+.level-beginner {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+  box-shadow: 0 2px 4px rgba(16, 185, 129, 0.3);
+}
+
+.level-moderate {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: white;
+  box-shadow: 0 2px 4px rgba(245, 158, 11, 0.3);
+}
+
+.level-advanced {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+  box-shadow: 0 2px 4px rgba(239, 68, 68, 0.3);
+}
+
+.topics-count {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--gray-600);
+  background: var(--gray-100);
+  padding: 4px 12px;
+  border-radius: 12px;
+  margin-left: auto;
+}
+
+/* FIXED: Topic card level badges */
+.topic-level-badge {
+  padding: 4px 12px; /* Increased padding for better text fit */
+  border-radius: 12px;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  /* REMOVED: text-transform: uppercase; */
+  white-space: nowrap;
+  min-width: auto;
+}
+
+.topic-level-badge.level-beginner {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.topic-level-badge.level-moderate {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.topic-level-badge.level-advanced {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* FIXED: Ensure level headings display full text */
+.topics-level-title .level-badge {
+  font-size: var(--font-size-lg);
+  padding: 10px 20px;
+}
+
+/* Additional fix for responsive design */
+@media (max-width: 768px) {
+  .topics-level-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+  }
+  
+  .topics-level-title .level-badge {
+    align-self: flex-start;
+  }
+  
+  .topics-count {
+    margin-left: 0;
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .topics-level-title .level-badge {
+    font-size: var(--font-size-base);
+    padding: 8px 16px;
+  }
+  
+  .topic-level-badge {
+    font-size: var(--font-size-sm);
+    padding: 4px 10px;
   }
 }
